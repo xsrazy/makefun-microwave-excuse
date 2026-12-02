@@ -68,12 +68,14 @@ def write_entry(out_dir):
     """Write LINE to entry.txt in out_dir, world-readable (mode 0644).
 
     The grader collects the output as a different user than the one the
-    program runs as, so the file must be readable by everyone: mode 0644,
-    and the folder 0755. Writing bytes (not text) keeps the file exactly
-    LINE with no trailing newline and no platform newline translation.
+    program runs as, so the file must be readable by everyone: mode 0644.
+    The folder itself is left exactly as the grader made it: it is a
+    root-owned mount and the program runs as non-root, so chmod of the
+    folder raises PermissionError there and must never be attempted.
+    Writing bytes (not text) keeps the file exactly LINE with no trailing
+    newline and no platform newline translation.
     """
     os.makedirs(out_dir, exist_ok=True)
-    os.chmod(out_dir, 0o755)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "wb") as f:
         f.write(LINE.encode("utf-8"))
