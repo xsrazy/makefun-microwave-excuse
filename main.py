@@ -32,6 +32,19 @@ detail but its "heat never showed up" sits too close to the field's
 heat-called-in-sick lines. None of the six duplicates any known entry
 (magnetron-quit / lazy Susan / merry-go-round / unionized magnetron /
 rotation-not-resurrection / heating-is-another-department).
+
+Why 2 beats the field head-to-head, criterion by criterion: (1) it is
+unmistakably the microwave's excuse for this exact failure, cold food plus a
+plate that kept turning, with the light on as the witness; (2) the humour is
+one clean turn, a machine grading its own homework and proudly passing on
+three out of four, instead of a generic "I am tired" complaint; (3) it is a
+single sentence, the colon doing the work of a setup without becoming a
+second sentence, a hashtag or a stage direction; (4) the voice is the
+appliance itself, "I did" and "I am choosing", not a person explaining a
+microwave; (5) it stays light, playful and clean, the kind of line someone
+repeats out loud in a kitchen while pulling a cold plate out. At 114
+characters it is short enough to say in one breath, and the unspoken fourth
+thing is the part the listener remembers.
 """
 
 import os
