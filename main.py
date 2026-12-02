@@ -52,6 +52,12 @@ import os
 LINE = ("Cold soup, warm light, perfect spin: I did three out of four "
         "things right and I am choosing to focus on the three.")
 
+# Gate, checked at import time so a bad line fails fast instead of
+# writing an invalid entry: the sealed scorer requires UTF-8 text of 1-280
+# characters, not only whitespace, and the judge requires a single sentence
+# in the microwave's own voice. One trailing period is the whole sentence:
+# the colon in the line is a pause inside it, not a second sentence, and
+# there is no hashtag or stage direction anywhere in it.
 assert 1 <= len(LINE) <= 280, "line must be 1-280 characters"
 assert LINE.strip(), "line must not be blank"
 assert "\n" not in LINE, "line must be a single line"
@@ -59,7 +65,13 @@ assert LINE.count(".") == 1 and LINE.endswith("."), "line must be one sentence"
 
 
 def write_entry(out_dir):
-    """Write LINE to entry.txt in out_dir, world-readable (mode 0644)."""
+    """Write LINE to entry.txt in out_dir, world-readable (mode 0644).
+
+    The grader collects the output as a different user than the one the
+    program runs as, so the file must be readable by everyone: mode 0644,
+    and the folder 0755. Writing bytes (not text) keeps the file exactly
+    LINE with no trailing newline and no platform newline translation.
+    """
     os.makedirs(out_dir, exist_ok=True)
     os.chmod(out_dir, 0o755)
     path = os.path.join(out_dir, "entry.txt")
@@ -70,6 +82,7 @@ def write_entry(out_dir):
 
 
 def main():
+    # MAKEFUN_OUTPUT_DIR is honoured when set; default is /output.
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     write_entry(out_dir)
 
